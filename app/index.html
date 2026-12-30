@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cypress Playground — Task Board</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>🧪 Cypress Playground</h1>
+    <p class="subtitle">A tiny app built to be tested: login validation, task CRUD, filters and persistence.</p>
+
+    <section id="login-section">
+      <h2>Sign in</h2>
+      <form id="login-form" novalidate>
+        <label>Email
+          <input data-cy="email" type="email" placeholder="qa@example.com" autocomplete="username" />
+        </label>
+        <label>Password
+          <input data-cy="password" type="password" placeholder="at least 6 characters" autocomplete="current-password" />
+        </label>
+        <p data-cy="login-error" class="error" role="alert" hidden></p>
+        <button data-cy="login-button" type="submit">Sign in</button>
+      </form>
+      <p class="hint">Demo only — any valid email and a 6+ character password work.</p>
+    </section>
+
+    <section id="board-section" hidden>
+      <div class="row between">
+        <h2>Tasks</h2>
+        <button data-cy="logout-button" type="button" class="ghost">Sign out</button>
+      </div>
+      <p data-cy="welcome" class="hint"></p>
+
+      <form id="task-form">
+        <input data-cy="task-input" type="text" placeholder="Write a test case…" maxlength="80" />
+        <button data-cy="add-task-button" type="submit">Add task</button>
+      </form>
+      <p data-cy="task-error" class="error" role="alert" hidden></p>
+
+      <div class="row filters" role="group" aria-label="Filter tasks">
+        <button data-cy="filter-all" type="button" class="chip active">All</button>
+        <button data-cy="filter-active" type="button" class="chip">Active</button>
+        <button data-cy="filter-done" type="button" class="chip">Done</button>
+      </div>
+
+      <ul data-cy="task-list" class="tasks"></ul>
+      <p data-cy="empty-state" class="hint">No tasks here yet.</p>
+      <p data-cy="task-count" class="hint"></p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
