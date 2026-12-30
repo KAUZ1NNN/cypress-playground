@@ -1,0 +1,1 @@
+{"description":"A tiny task-board app with a Cypress end-to-end test suite: login validation, task CRUD, filters and persistence.","devDependencies":{"cypress":"^13.17.0"},"name":"cypress-playground","private":true,"scripts":{"cy:open":"cypress open","cy:run":"cypress run","start":"node server.js","test":"cypress run"},"version":"1.0.0"}
